@@ -390,6 +390,14 @@ textarea.field{min-height:130px;resize:vertical;line-height:1.5}
 .summary b{color:var(--tx-l)}
 .qz-ft #qz-next{margin-left:auto;flex:none}
 @media (max-width:480px){.qz-hd,.qz-body{padding-left:20px;padding-right:20px}.qz-bar{margin:18px 20px 0}.qz-ft{padding:14px 20px 20px}.qz-ft .count{display:none}.chip span{min-height:40px;padding:0 13px;font-size:.88rem}.qz .btn{padding:0 18px;font-size:.92rem}#qz-back{width:44px;padding:0}#qz-back .bt{display:none}}
+.qz-direct{display:flex;align-items:center;gap:10px;margin:16px 28px 0;padding:12px 14px;border-radius:var(--r-sm);background:rgba(31,157,87,.08);border:1px solid rgba(31,157,87,.25);color:var(--tx-l);font-size:.88rem;line-height:1.35;text-decoration:none;transition:background-color .25s,border-color .25s}
+.qz-direct:hover{background:rgba(31,157,87,.14);border-color:rgba(31,157,87,.45)}
+.qz-direct b{color:#167443}
+.qz-direct svg{width:20px;height:20px;flex:none;color:#1F9D57}
+.qz-direct svg.arr{width:16px;height:16px;margin-left:auto;transition:transform .3s var(--ease)}
+.qz-direct:hover svg.arr{transform:translateX(3px)}
+@media (max-width:480px){.qz-direct{margin:14px 20px 0}}
+#qz-back[hidden]{display:none}
 .privacy{font-size:.78rem;color:var(--tx-l-2);margin:12px 0 0}
 
 /* animações de entrada */
@@ -742,6 +750,7 @@ textarea.field{min-height:130px;resize:vertical;line-height:1.5}
       <button class="qz-x" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="qz-bar" aria-hidden="true"><i id="qz-prog"></i></div>
+    <a class="qz-direct" id="qz-direct" href="https://wa.me/5598988544153?text=Ol%C3%A1%2C%20JA%20M%C3%B3veis%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Prefere pular as perguntas? <b>Ir direto para o WhatsApp</b></span><svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <div class="qz-body">
       <div class="qz-step on" data-step="1">
         <label class="q" for="qz-nome">Como podemos te chamar?</label>
@@ -899,6 +908,7 @@ textarea.field{min-height:130px;resize:vertical;line-height:1.5}
     if(!window.matchMedia('(hover:hover)').matches) nome.blur();
   }
   d.querySelectorAll('[data-open-quiz]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openQuiz(b.dataset.room);});});
+  d.getElementById('qz-direct').addEventListener('click',function(){setTimeout(function(){dlg.close();},100);});
   dlg.querySelector('[data-close]').addEventListener('click',function(){dlg.close();});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
   back.addEventListener('click',function(){if(cur>1)show(cur-1);});
